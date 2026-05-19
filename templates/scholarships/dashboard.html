@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScholarGuard Provider Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .topbar {
+            height: 76px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e9f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 42px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background: #0b4dbb;
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            margin: 0;
+            color: #0b3d91;
+            font-size: 24px;
+        }
+
+        .brand p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .nav a.active {
+            color: #0b4dbb;
+            border-bottom: 3px solid #0b4dbb;
+            padding-bottom: 24px;
+        }
+
+        .profile {
+            background: #edf3ff;
+            color: #0b4dbb;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 34px 42px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b4dbb, #0f2f74);
+            color: white;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: 0.25s;
+            min-height: 130px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 36px;
+            color: #0b4dbb;
+        }
+
+        .card p {
+            margin-bottom: 0;
+            color: #4b5563;
+            font-size: 16px;
+        }
+
+        .quick-actions {
+            margin: 28px 0;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0b4dbb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #083b91;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0b4dbb;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #eef5ff;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .activity {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 0;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity p {
+            margin: 6px 0;
+            color: #374151;
+        }
+
+        .activity small {
+            color: #6b7280;
+        }
+
+        .empty-text {
+            color: #64748b;
+        }
+
+        @media (max-width: 900px) {
+            .cards,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">S</div>
+        <div>
+            <h2>ScholarGuard</h2>
+            <p>Scholarship Provider Portal</p>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="active" href="{% url 'applications:dashboard' %}">Dashboard</a>
+        <a href="{% url 'applications:add_scholarship' %}">Add Scholarship</a>
+        <a href="{% url 'applications:upload_batch' %}">Upload Batch</a>
+        <a href="{% url 'applications:batch_history' %}">Batches</a>
+        <a href="{% url 'applications:application_list' %}">Applications</a>
+        <a href="{% url 'applications:fraud_logs' %}">Reports</a>
+    </nav>
+
+    <div class="profile">S</div>
+</header>
+
+<main class="content">
+
+    <div class="hero">
+        <h1>ScholarGuard AI Provider Dashboard</h1>
+        <p>Verify scholarship applications, detect fraud patterns, and review suspicious student records.</p>
+    </div>
+
+    <div class="cards">
+
+        <a class="card-link" href="{% url 'applications:batch_history' %}">
+            <div class="card">
+                <h2>{{ total_batches|default:0 }}</h2>
+                <p>Total Batches</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:application_list' %}">
+            <div class="card">
+                <h2>{{ total_applications|default:0 }}</h2>
+                <p>Total Applications</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:pending_applications' %}">
+            <div class="card">
+                <h2>{{ pending_count|default:0 }}</h2>
+                <p>Pending Applications</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:genuine_applications' %}">
+            <div class="card">
+                <h2>{{ genuine_count|default:0 }}</h2>
+                <p>Genuine Applications</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:suspicious_applications' %}">
+            <div class="card">
+                <h2>{{ suspicious_count|default:0 }}</h2>
+                <p>Suspicious Applications</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:fake_applications' %}">
+            <div class="card">
+                <h2>{{ fake_count|default:0 }}</h2>
+                <p>Fake Applications</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="{% url 'applications:fraud_logs' %}">
+            <div class="card">
+                <h2>{{ fraud_alerts|default:0 }}</h2>
+                <p>Fraud Alerts</p>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="quick-actions">
+        <a class="btn btn-primary" href="{% url 'applications:add_scholarship' %}">
+            ＋ Add Scholarship
+        </a>
+
+        <a class="btn btn-primary" href="{% url 'applications:upload_batch' %}">
+            ⬆ Upload Batch PDF
+        </a>
+
+        <a class="btn btn-secondary" href="{% url 'applications:batch_history' %}">
+            View Batch History
+        </a>
+
+        <a class="btn btn-secondary" href="{% url 'applications:fraud_logs' %}">
+            View Reports
+        </a>
+    </div>
+
+    <div class="grid-2">
+
+        <div class="panel">
+            <h3>Application Status Overview</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3>Recent Fraud Alerts</h3>
+
+            {% for log in recent_fraud_logs %}
+                <div class="activity">
+                    {% if log.application %}
+                        <strong>{{ log.application.student_name }}</strong>
+                    {% else %}
+                        <strong>Unknown Application</strong>
+                    {% endif %}
+
+                    <p>{{ log.description }}</p>
+                    <small>{{ log.detected_at|date:"d M Y, h:i A" }}</small>
+                </div>
+            {% empty %}
+                <p class="empty-text">No recent fraud alerts.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+    const genuineCount = Number("{{ genuine_count|default:0 }}");
+    const suspiciousCount = Number("{{ suspicious_count|default:0 }}");
+    const fakeCount = Number("{{ fake_count|default:0 }}");
+    const pendingCount = Number("{{ pending_count|default:0 }}");
+
+    const ctx = document.getElementById('statusChart');
+
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Genuine', 'Suspicious', 'Fake', 'Pending'],
+                datasets: [{
+                    data: [
+                        genuineCount,
+                        suspiciousCount,
+                        fakeCount,
+                        pendingCount
+                    ],
+                    backgroundColor: [
+                        '#16a34a',
+                        '#f59e0b',
+                        '#dc2626',
+                        '#64748b'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

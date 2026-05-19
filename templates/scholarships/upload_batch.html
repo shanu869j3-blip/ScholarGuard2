@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Batch PDFs | ScholarGuard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .topbar {
+            height: 76px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e9f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 42px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: #0b4dbb;
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .brand h2 {
+            margin: 0;
+            color: #0b3d91;
+            font-size: 25px;
+        }
+
+        .brand p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .nav a.active {
+            color: #0b4dbb;
+            border-bottom: 3px solid #0b4dbb;
+            padding-bottom: 24px;
+        }
+
+        .profile {
+            background: #edf3ff;
+            color: #0b4dbb;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 34px 54px;
+        }
+
+        .breadcrumb {
+            color: #6b7280;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #0f172a;
+        }
+
+        .page-title p {
+            color: #6b7280;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-top: 28px;
+            padding: 34px;
+            display: grid;
+            grid-template-columns: 2fr 0.9fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #0b4dbb;
+            box-shadow: 0 0 0 3px rgba(11, 77, 187, 0.12);
+        }
+
+        .upload-box {
+            border: 2px dashed #9bbcff;
+            border-radius: 16px;
+            padding: 46px 25px;
+            text-align: center;
+            background: #fbfdff;
+            margin-top: 8px;
+        }
+
+        .upload-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 16px;
+            background: #eef5ff;
+            color: #0b4dbb;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .upload-box h3 {
+            margin: 6px 0;
+            color: #111827;
+            font-size: 20px;
+        }
+
+        .upload-box p {
+            color: #6b7280;
+            margin: 8px 0 14px;
+            line-height: 1.5;
+        }
+
+        input[type="file"] {
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            background: white;
+            width: 100%;
+        }
+
+        .file-note {
+            margin-top: 14px;
+            font-size: 14px;
+            color: #475569;
+            background: #eef5ff;
+            padding: 13px;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .side-panel {
+            background: #f8fbff;
+            border: 1px solid #e3ecff;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 14px;
+            padding: 18px 0;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e8f1ff;
+            color: #0b4dbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .info-item h4 {
+            margin: 0 0 6px;
+            color: #0f172a;
+        }
+
+        .info-item p {
+            margin: 0;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .help {
+            margin-top: 22px;
+            background: #eaf2ff;
+            border-radius: 12px;
+            padding: 18px;
+            color: #1e3a8a;
+            line-height: 1.5;
+        }
+
+        .help h4 {
+            margin-top: 0;
+        }
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0b4dbb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #083b91;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #0b4dbb;
+        }
+
+        .btn-secondary:hover {
+            background: #eef5ff;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 900px) {
+            .main-card {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .footer {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">S</div>
+        <div>
+            <h2>ScholarGuard</h2>
+            <p>Scholarship Provider Portal</p>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="{% url 'applications:dashboard' %}">Dashboard</a>
+        <a href="{% url 'applications:add_scholarship' %}">Scholarships</a>
+        <a href="{% url 'applications:upload_batch' %}" class="active">Upload Batch</a>
+        <a href="{% url 'applications:batch_history' %}">Batches</a>
+        <a href="{% url 'applications:application_list' %}">Applications</a>
+        <a href="{% url 'applications:fraud_logs' %}">Reports</a>
+    </nav>
+
+    <div class="profile">S</div>
+</header>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        Dashboard › Upload Batch PDFs
+    </div>
+
+    <div class="page-title">
+        <h1>Upload Multiple Student Application PDFs</h1>
+        <p>Select a scholarship and upload multiple student PDF applications for fraud verification.</p>
+    </div>
+
+    <div class="main-card">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="error-box">
+                    <strong>Please fix these errors:</strong>
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Batch Name <span class="required">*</span></label>
+                {{ form.batch_name }}
+
+                {% for error in form.batch_name.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+
+                <div class="file-note">
+                    Example: Merit Scholarship Batch 2026 or Calicut University Batch May 2026.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Scholarship <span class="required">*</span></label>
+                {{ form.scholarship }}
+
+                {% for error in form.scholarship.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+
+                <div class="file-note">
+                    First add a scholarship, then select it here before uploading student applications.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Student Application PDFs <span class="required">*</span></label>
+
+                <div class="upload-box">
+                    <div class="upload-icon">📄</div>
+
+                    <h3>Select multiple scholarship application PDFs</h3>
+
+                    <p>
+                        Click <b>Choose Files</b>, then hold <b>Ctrl</b> and click multiple PDF files.
+                    </p>
+
+                    {{ form.pdf_files }}
+
+                    {% for error in form.pdf_files.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+
+                    <div class="file-note">
+                        Only PDF files are allowed. Each PDF will be extracted, analysed, and classified as Genuine, Suspicious, or Fake.
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">
+                    ⬆ Upload and Analyse PDFs
+                </button>
+
+                <a class="btn btn-secondary" href="{% url 'applications:add_scholarship' %}">
+                    ＋ Add Scholarship
+                </a>
+
+                <a class="btn btn-secondary" href="{% url 'applications:dashboard' %}">
+                    ← Back to Dashboard
+                </a>
+            </div>
+        </form>
+
+        <aside class="side-panel">
+
+            <div class="info-item">
+                <div class="info-icon">🛡</div>
+                <div>
+                    <h4>Secure Upload</h4>
+                    <p>Selected PDF files are stored securely and connected with the selected scholarship.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📑</div>
+                <div>
+                    <h4>Multiple PDF Processing</h4>
+                    <p>Each selected PDF will be analysed separately and saved as one student application record.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🔍</div>
+                <div>
+                    <h4>Fraud Detection</h4>
+                    <p>
+                        The system checks duplicate Aadhaar, repeated phone numbers,
+                        income eligibility, academic percentage, and suspicious records.
+                    </p>
+                </div>
+            </div>
+
+            <div class="help">
+                <h4>How to select multiple files?</h4>
+                <p>
+                    Click <b>Choose Files</b>. Then press and hold <b>Ctrl</b> on your keyboard and click each PDF you want to upload.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div class="footer">
+        <span>© 2026 ScholarGuard Scholarship Portal. All rights reserved.</span>
+        <span>Privacy Policy · Terms of Service</span>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Application</title>
+</head>
+<body>
+    <h1>Add Student Application</h1>
+    <h3>Batch: {{ batch.batch_name }}</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h2>Applicant Details</h2>
+        {{ applicant_form.as_p }}
+
+        <h2>Academic Details</h2>
+        {{ academic_form.as_p }}
+
+        <button type="submit">Submit Application & Detect Fraud</button>
+    </form>
+</body>
+</html>

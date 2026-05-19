@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Scholarship | ScholarGuard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .topbar {
+            height: 76px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e9f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 42px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background: #0b4dbb;
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            margin: 0;
+            color: #0b3d91;
+            font-size: 24px;
+        }
+
+        .brand p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .nav a.active {
+            color: #0b4dbb;
+            border-bottom: 3px solid #0b4dbb;
+            padding-bottom: 24px;
+        }
+
+        .profile {
+            background: #edf3ff;
+            color: #0b4dbb;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .layout {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 255px;
+            min-height: calc(100vh - 76px);
+            background: #ffffff;
+            border-right: 1px solid #e5e9f2;
+            padding: 28px 20px;
+        }
+
+        .side-link {
+            display: block;
+            padding: 14px 16px;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .side-link.active,
+        .side-link:hover {
+            background: #eef5ff;
+            color: #0b4dbb;
+        }
+
+        .help-box {
+            margin-top: 280px;
+            background: #eef5ff;
+            padding: 18px;
+            border-radius: 14px;
+            color: #1e3a8a;
+        }
+
+        .help-box h4 {
+            margin: 0 0 8px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 34px 42px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #111827;
+        }
+
+        .page-title p {
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-top: 26px;
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #0b4dbb;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 7px;
+            color: #1f2937;
+        }
+
+        .hint {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #0b4dbb;
+            box-shadow: 0 0 0 3px rgba(11, 77, 187, 0.12);
+        }
+
+        .textarea {
+            resize: vertical;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: #0b4dbb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #083b91;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #0b4dbb;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: span 1;
+            }
+
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">S</div>
+        <div>
+            <h2>ScholarGuard</h2>
+            <p>Scholarship Portal</p>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="{% url 'applications:dashboard' %}">Dashboard</a>
+        <a href="{% url 'applications:upload_batch' %}" class="active">Scholarships</a>
+        <a href="{% url 'applications:upload_batch' %}">Batches</a>
+        <a href="{% url 'applications:all_applications' %}">Applications</a>
+        <a href="{% url 'applications:fraud_logs' %}">Reports</a>
+    </nav>
+
+    <div class="profile">S</div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <a class="side-link active" href="{% url 'applications:upload_batch' %}">＋ Add Scholarship</a>
+        <a class="side-link" href="{% url 'applications:upload_batch' %}">⬆ Upload Batch</a>
+        <a class="side-link" href="{% url 'applications:all_applications' %}">📄 Applications</a>
+        <a class="side-link" href="{% url 'applications:fraud_logs' %}">⚠ Fraud Alerts</a>
+
+        <div class="help-box">
+            <h4>Need Help?</h4>
+            <p>Manage scholarships and verify applications from this provider portal.</p>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>Add Scholarship</h1>
+            <p>Create a new scholarship opportunity for students.</p>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Scholarship Information</div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <div class="hint">Enter the scholarship name.</div>
+                        {{ form.name }}
+                        {% for error in form.name.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Amount (₹) *</label>
+                        <div class="hint">Enter the scholarship amount.</div>
+                        {{ form.amount }}
+                        {% for error in form.amount.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Eligibility Criteria *</label>
+                        <div class="hint">Describe the eligibility criteria for applying to this scholarship.</div>
+                        {{ form.eligibility_criteria }}
+                        {% for error in form.eligibility_criteria.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Min Percentage (%) *</label>
+                        <div class="hint">Minimum academic percentage required.</div>
+                        {{ form.min_percentage }}
+                        {% for error in form.min_percentage.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Max Income (₹) *</label>
+                        <div class="hint">Maximum annual family income allowed.</div>
+                        {{ form.max_income }}
+                        {% for error in form.max_income.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deadline *</label>
+                        <div class="hint">Last date to apply for this scholarship.</div>
+                        {{ form.deadline }}
+                        {% for error in form.deadline.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <a class="btn btn-secondary" href="{% url 'applications:dashboard' %}">← Back to Dashboard</a>
+                    <button class="btn btn-primary" type="submit">💾 Save Scholarship</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

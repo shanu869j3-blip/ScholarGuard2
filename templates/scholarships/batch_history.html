@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch History | ScholarGuard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            padding: 34px 42px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b4dbb, #0f2f74);
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            color: #dbeafe;
+        }
+
+        .box {
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th {
+            background: #0b3d91;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .batch-name {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .file-name {
+            color: #475569;
+            font-size: 14px;
+            max-width: 260px;
+            word-break: break-word;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .status-completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-processing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-pending {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #0b4dbb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #083b91;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0b4dbb;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #eef5ff;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .top-actions {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .footer-actions {
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 24px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Batch History</h1>
+    <p>View uploaded scholarship application PDF batches and download analysis reports.</p>
+</div>
+
+<div class="top-actions">
+    <a class="btn btn-primary" href="{% url 'applications:upload_batch' %}">
+        ⬆ Upload New Batch
+    </a>
+
+    <a class="btn btn-secondary" href="{% url 'applications:dashboard' %}">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div class="box">
+    <table>
+        <thead>
+            <tr>
+                <th>Batch Name</th>
+                <th>Batch ID</th>
+                <th>Scholarship</th>
+                <th>Uploaded PDF</th>
+                <th>Uploaded At</th>
+                <th>Status</th>
+                <th>Total Applications</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for batch in batches %}
+                <tr>
+                    <td>
+                        <span class="batch-name">
+                            {% if batch.batch_name %}
+                                {{ batch.batch_name }}
+                            {% else %}
+                                Scholarship Batch
+                            {% endif %}
+                        </span>
+                    </td>
+
+                    <td>#{{ batch.id }}</td>
+
+                    <td>
+                        {% if batch.scholarship %}
+                            {{ batch.scholarship.name }}
+                        {% else %}
+                            Not selected
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if batch.pdf_file %}
+                            <div class="file-name">{{ batch.pdf_file.name }}</div>
+                        {% else %}
+                            No PDF
+                        {% endif %}
+                    </td>
+
+                    <td>{{ batch.uploaded_at|date:"d M Y, h:i A" }}</td>
+
+                    <td>
+                        {% if batch.status == "Completed" %}
+                            <span class="status status-completed">{{ batch.status }}</span>
+                        {% elif batch.status == "Processing" %}
+                            <span class="status status-processing">{{ batch.status }}</span>
+                        {% elif batch.status == "Extraction Failed" %}
+                            <span class="status status-failed">{{ batch.status }}</span>
+                        {% else %}
+                            <span class="status status-pending">{{ batch.status }}</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ batch.total_applications }}</td>
+
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="{% url 'applications:batch_applications' batch.id %}">
+                                View Result
+                            </a>
+
+                            {% if batch.pdf_file %}
+                                <a class="btn btn-secondary" href="{{ batch.pdf_file.url }}" target="_blank">
+                                    View PDF
+                                </a>
+                            {% endif %}
+
+                            <a class="btn btn-success" href="{% url 'applications:download_csv_report' batch.id %}">
+                                Download CSV
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="8" class="empty">
+                        No batch uploads found. Upload student application PDFs first.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="footer-actions">
+    <a class="btn btn-secondary" href="{% url 'applications:dashboard' %}">
+        ← Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>
